@@ -1,10 +1,12 @@
+
 #import the pygame library 
+import json
 import pygame 
 import sys
 import random
 import time
 import os
-import * from functions
+import functions
 os.environ['SDL_VIDEO_WINDOW_POS'] = "%d,%d" % (0,0)
 
 #start the pygame module 
@@ -44,7 +46,7 @@ pygame.display.set_caption("Dart game")
 #fills the screen initially with black
 screen.fill((0, 0, 0))
 
- 
+emt = functions.Entity(9,9,9,9)
 
 #the clock will be used to regulate the frame rate 
 clock = pygame.time.Clock() 

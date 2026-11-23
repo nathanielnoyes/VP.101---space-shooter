@@ -1,4 +1,9 @@
-
+import json
+import pygame 
+import sys
+import random
+import time
+import os
 class Entity():
     def __init__(self,location,sprite,dimentions,health):
         self._location=location
@@ -22,3 +27,11 @@ class Entity():
         self._health = health
     def getHealth(self):
         return(self._health)
+    
+def desplay_object(object,screen):
+    loc = object.getLocation()
+    if not(object.getSprite()):
+        dim = object.getDimentions()
+        pygame.draw.rect(screen,(255,0,0),pygame.Rect(loc[0],loc[1],dim[0],dim[1]))
+    else:
+        pygame.screen.blit(object.getSprite(),loc[0],loc[1])

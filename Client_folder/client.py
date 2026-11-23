@@ -13,8 +13,8 @@ os.environ['SDL_VIDEO_WINDOW_POS'] = "%d,%d" % (0,0)
 pygame.init() 
 
 #variables for screen size: 
-screen_width=480 
-screen_height=690
+screen_width=768
+screen_height=1024
 
 
 
@@ -27,7 +27,8 @@ BLACK = (0,0,0)
 
 #other variable initializers (fonts, text, images, etc)
 
-test_cl = Entity([0,0],False,[100,100],100)
+player = Entity([190,screen_height-110],False,[100,100],100)
+
 
 #create a screen with dimensions 
 screen = pygame.display.set_mode((screen_width, screen_height)) 
@@ -55,23 +56,23 @@ while keep_playing==True:
   #add your key press code here
   pressed = pygame.key.get_pressed()
   if pressed[pygame.K_UP]:
-    movementy -= 0.1
+    print("fire")
   if pressed[pygame.K_DOWN]:
-    movementy += 0.1
+    print("ability")
   if pressed[pygame.K_LEFT]:
-    movementx -= 0.1
+    player.setLocation([-5,0])
   if pressed[pygame.K_RIGHT]:
-    movementx += 0.1
+    player.setLocation([5,0])
 
   
   #add your player check here
- 
+  desplay_object(player,screen)
     
   #all items drawn to the screen go here
 
   #This function call updates the screen
   pygame.display.update()
-  screen.fill(GREEN)
+  screen.fill(BLACK)
 
   #sets the frame rate
   clock.tick(60)

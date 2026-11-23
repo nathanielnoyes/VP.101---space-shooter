@@ -6,15 +6,15 @@ import sys
 import random
 import time
 import os
-import functions
+from functions import *
 os.environ['SDL_VIDEO_WINDOW_POS'] = "%d,%d" % (0,0)
 
 #start the pygame module 
 pygame.init() 
 
 #variables for screen size: 
-screen_width=690 
-screen_height=290
+screen_width=480 
+screen_height=690
 
 
 
@@ -27,25 +27,22 @@ BLACK = (0,0,0)
 
 #other variable initializers (fonts, text, images, etc)
 
+test_cl = Entity([0,0],False,[100,100],100)
 
 #create a screen with dimensions 
 screen = pygame.display.set_mode((screen_width, screen_height)) 
 
 #set the screen caption 
-pygame.display.set_caption("Dart game") 
+pygame.display.set_caption("Spaceship game") 
 #fills the screen initially with black
 screen.fill((0, 0, 0))
 
-emt = functions.Entity(9,9,9,9)
 
 #the clock will be used to regulate the frame rate 
 clock = pygame.time.Clock() 
 
 #variable to control the game loop 
 keep_playing=True 
-y1 = 150
-x1 = 150
-timer = 0
 #Game Loop - needed to keep updating and redrawing the screen 
 while keep_playing==True: 
   #iterates over the current list of events(checks for events)  

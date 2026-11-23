@@ -1,11 +1,24 @@
 
 class Entity():
-    def __init__(movement,location,shown,sprite):
-        self._movement=movement
+    def __init__(self,location,sprite,dimentions,health):
         self._location=location
-        self._shown=shown
         self._sprite=sprite
-    def setLocation(self):
-        self.setLocation[0] += self.movement[0]
-        self.setLocation[1] += self.movement[1]
-        
+        self._dimentions = dimentions
+        self._health = health
+    def setLocation(self,movement):
+        self._location[0] += movement[0]
+        self._location[1] += movement[1]
+    def getLocation(self):
+        return(self._location)
+    def setSprite(self,sprite):
+        self._sprite=sprite
+    def getSprite(self):
+        return(self._sprite)
+    def setDimentions(self,dimentions):
+        self._dimentions = dimentions
+    def getDimentions(self):
+        return(self._dimentions)
+    def setHealth(self,health):
+        self._health = health
+    def getHealth(self):
+        return(self._health)

@@ -15,13 +15,6 @@ pygame.init()
 #variables for screen size: 
 screen_width=690 
 screen_height=290
-movementy = 0
-movementx = 0
-score = 0
-scores = []
-dart =0
-dart_x = []
-dart_y = []
 
 
 
@@ -34,9 +27,6 @@ BLACK = (0,0,0)
 
 #other variable initializers (fonts, text, images, etc)
 
-
-def load_text():
-  print('lol')
 
 #create a screen with dimensions 
 screen = pygame.display.set_mode((screen_width, screen_height)) 
@@ -84,7 +74,7 @@ while keep_playing==True:
 
   #This function call updates the screen
   pygame.display.update()
-  screen.fill(BLACK)
+  screen.fill(GREEN)
 
   #sets the frame rate
   clock.tick(60)

@@ -27,7 +27,14 @@ class Entity():
         self._health = health
     def getHealth(self):
         return(self._health)
-    
+
+class Bullet(Entity);
+    def __init__(self, location, sprite, dimentions, health, direction):
+        super().__init__(location, sprite, dimentions, health)
+        self._direction = direction
+    def setLocation(self):
+        self._location = 5 * self._direction
+
 def desplay_object(object,screen):
     loc = object.getLocation()
     if not(object.getSprite()):

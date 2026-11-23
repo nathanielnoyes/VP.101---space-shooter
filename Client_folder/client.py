@@ -27,6 +27,8 @@ BLACK = (0,0,0)
 
 #other variable initializers (fonts, text, images, etc)
 
+entityList = []
+
 player = Entity([190,screen_height-110],False,[100,100],100)
 
 

@@ -7,6 +7,7 @@ import random
 import time
 import os
 from functions import *
+import time
 os.environ['SDL_VIDEO_WINDOW_POS'] = "%d,%d" % (0,0)
 
 #start the pygame module 
@@ -25,12 +26,6 @@ RED = (255,0,0)
 BLUE = (0,0,255)
 BLACK = (0,0,0)
 
-#other variable initializers (fonts, text, images, etc)
-
-entityList = []
-
-player = Entity([190,screen_height-110],False,[100,100],100)
-
 
 #create a screen with dimensions 
 screen = pygame.display.set_mode((screen_width, screen_height)) 
@@ -40,6 +35,12 @@ pygame.display.set_caption("Spaceship game")
 #fills the screen initially with black
 screen.fill((0, 0, 0))
 
+#other variable initializers (fonts, text, images, etc)
+
+entityList = []
+
+player = Entity([190,screen_height-110],False,[100,100],100,screen)
+entityList.append(player)
 
 #the clock will be used to regulate the frame rate 
 clock = pygame.time.Clock() 
@@ -58,9 +59,15 @@ while keep_playing==True:
   #add your key press code here
   pressed = pygame.key.get_pressed()
   if pressed[pygame.K_UP]:
-    print("fire")
+    playerCurrLocation = player.getLocation()
+    TempCordx = playerCurrLocation[0]
+    TempCordy = playerCurrLocation[1]
+    print(playerCurrLocation)
+    entityList.append(Bullet([TempCordx,TempCordy], False, [10,50], 25, 0,1,screen))
+    time.sleep(0.5)
+    print(len(entityList))
   if pressed[pygame.K_DOWN]:
-    print("ability")
+    print(entityList)
   if pressed[pygame.K_LEFT]:
     player.setLocation([-5,0])
   if pressed[pygame.K_RIGHT]:
@@ -68,8 +75,10 @@ while keep_playing==True:
 
   
   #add your player check here
-  desplay_object(player,screen)
-    
+  for entity in entityList:
+    entity.desplay_object()
+    print(f"Shown: {entity} index: {entityList.index(entity)} Cordinates: {entity.getLocation()} yes: {entity.__class__}")
+
   #all items drawn to the screen go here
 
   #This function call updates the screen

@@ -40,7 +40,7 @@ start = time.time()
 bulletList = []
 
 player = Charicter([190,screen_height-110],False,[100,100],100,screen)
-
+EnemyTest = Enemy([0,0],False,[100,100],100,screen,"basic",1)
 
 #the clock will be used to regulate the frame rate 
 clock = pygame.time.Clock() 
@@ -86,6 +86,8 @@ while keep_playing==True:
       print("removed!")
   #all items drawn to the screen go here
   player.desplay_object()
+  EnemyTest.desplay_object()
+  EnemyTest.wave_movement()
   for entity in bulletList:
     entity.desplay_object()
     print(f"Shown: {entity} index: {bulletList.index(entity)} Cordinates: {entity.getLocation()} yes: {entity.__class__}")

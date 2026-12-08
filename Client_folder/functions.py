@@ -4,6 +4,7 @@ import sys
 import random
 import time
 import os
+import math
 class Entity():
     def __init__(self,location,sprite,dimentions,screen):
         self._location=location
@@ -43,16 +44,28 @@ class Charicter(Entity):
         return(self._health)
 
     
-class Enemy(Entity):
-    def __init__(self,location,sprite,dimentions,health,screen,movementType):
+class Enemy(Charicter):
+    def __init__(self,location,sprite,dimentions,health,screen,movementType,dificulty):
         super().__init__(location,sprite,dimentions,health,screen)
+        self._originalPosition = location
         self._movementType = movementType
+        self._dificulty = dificulty
     def setMovementType(self,movementType):
         self._movementType = movementType
     def getMovementType(self):
         return(self._movementType)
-    def basic_movement:
-
+    def setdificulty(self,dificulty):
+        self._dificulty = dificulty
+    def getdificulty(self):
+        return(self._dificulty)
+    def basic_movement(self):
+        diff = self._dificulty
+        self._location[1] += (diff/4)
+    def wave_movement(self):
+        x = self._location[0]
+        y = self._location[1]
+        self._location[0] = (math.sin( ( ( 1/ (self._dificulty*30) ) *y ) ) *10) + 190
+        self._location[1] += self._dificulty/4
 class Bullet(Entity):
     def __init__(self, location, sprite, dimentions, damage, direction,screen):
         super().__init__(location, sprite, dimentions,screen)

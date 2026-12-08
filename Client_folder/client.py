@@ -7,7 +7,6 @@ import random
 import time
 import os
 from functions import *
-import time
 os.environ['SDL_VIDEO_WINDOW_POS'] = "%d,%d" % (0,0)
 
 #start the pygame module 
@@ -36,11 +35,12 @@ pygame.display.set_caption("Spaceship game")
 screen.fill((0, 0, 0))
 
 #other variable initializers (fonts, text, images, etc)
+start = time.time()
 
-entityList = []
+bulletList = []
 
-player = Entity([190,screen_height-110],False,[100,100],100,screen)
-entityList.append(player)
+player = Charicter([190,screen_height-110],False,[100,100],100,screen)
+
 
 #the clock will be used to regulate the frame rate 
 clock = pygame.time.Clock() 
@@ -59,28 +59,37 @@ while keep_playing==True:
   #add your key press code here
   pressed = pygame.key.get_pressed()
   if pressed[pygame.K_UP]:
-    playerCurrLocation = player.getLocation()
-    TempCordx = playerCurrLocation[0]
-    TempCordy = playerCurrLocation[1]
-    print(playerCurrLocation)
-    entityList.append(Bullet([TempCordx,TempCordy], False, [10,50], 25, 0,1,screen))
-    time.sleep(0.5)
-    print(len(entityList))
+    end = time.time()
+    if end - start >=1:
+      playerCurrLocation = player.getLocation()
+      TempCordx = playerCurrLocation[0]
+      TempCordy = playerCurrLocation[1]
+      print(playerCurrLocation)
+      bulletList.append(Bullet([TempCordx+45,TempCordy], False, [10,50], 25, 1,screen))
+      #print(len(bulletList))
+      start = time.time()
   if pressed[pygame.K_DOWN]:
-    print(entityList)
+    print("")
+
   if pressed[pygame.K_LEFT]:
-    player.setLocation([-5,0])
+    player.update_Location([-5,0])
   if pressed[pygame.K_RIGHT]:
-    player.setLocation([5,0])
+    player.update_Location([5,0])
 
-  
-  #add your player check here
-  for entity in entityList:
-    entity.desplay_object()
-    print(f"Shown: {entity} index: {entityList.index(entity)} Cordinates: {entity.getLocation()} yes: {entity.__class__}")
 
+  #add your entity check here
+  for entity in bulletList:
+    currentEntityLocation = entity.getLocation()
+    currentEntityDimentions = entity.getDimentions()
+    if (currentEntityLocation[1] <= 0-currentEntityDimentions[1]) or (currentEntityLocation[1]>=screen_height):
+      bulletList.remove(entity)
+      print("removed!")
   #all items drawn to the screen go here
-
+  player.desplay_object()
+  for entity in bulletList:
+    entity.desplay_object()
+    print(f"Shown: {entity} index: {bulletList.index(entity)} Cordinates: {entity.getLocation()} yes: {entity.__class__}")
+    entity.update_Location()
   #This function call updates the screen
   pygame.display.update()
   screen.fill(BLACK)

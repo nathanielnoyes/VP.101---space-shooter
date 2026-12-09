@@ -6,7 +6,9 @@ import sys
 import random
 import time
 import os
-from functions import *
+from entitys import *
+from entityEvents import * 
+
 os.environ['SDL_VIDEO_WINDOW_POS'] = "%d,%d" % (0,0)
 
 #start the pygame module 
@@ -38,6 +40,7 @@ screen.fill((0, 0, 0))
 start = time.time()
 
 bulletList = []
+enemyList = []
 
 player = Charicter([190,screen_height-110],False,[100,100],100,screen)
 EnemyTest = Enemy([0,0],False,[100,100],100,screen,"basic",1)

@@ -64,7 +64,7 @@ class Enemy(Charicter):
     def wave_movement(self):
         x = self._location[0]
         y = self._location[1]
-        self._location[0] = (math.sin( ( ( 1/ (self._dificulty*30) ) *y ) ) *10) + 190
+        self._location[0] = (math.sin( ( ( 1/ (self._dificulty*30) ) *y ) ) *100) +190
         self._location[1] += self._dificulty/4
 class Bullet(Entity):
     def __init__(self, location, sprite, dimentions, damage, direction,screen):

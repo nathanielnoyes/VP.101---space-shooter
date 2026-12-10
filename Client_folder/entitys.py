@@ -1,9 +1,4 @@
-import json
 import pygame 
-import sys
-import random
-import time
-import os
 import math
 class Entity():
     def __init__(self,location,sprite,dimentions,screen):
@@ -47,7 +42,7 @@ class Charicter(Entity):
 class Enemy(Charicter):
     def __init__(self,location,sprite,dimentions,health,screen,movementType,dificulty):
         super().__init__(location,sprite,dimentions,health,screen)
-        self._originalPosition = location
+        self._originalPosition = location[0]
         self._movementType = movementType
         self._dificulty = dificulty
     def setMovementType(self,movementType):
@@ -64,8 +59,16 @@ class Enemy(Charicter):
     def wave_movement(self):
         x = self._location[0]
         y = self._location[1]
-        self._location[0] = (math.sin( ( ( 1/ (self._dificulty*30) ) *y ) ) *100) +190
+        self._location[0] = (math.sin( ( ( 1/ (self._dificulty*30) ) *y ) ) *100) +self._originalPosition
         self._location[1] += self._dificulty/4
+    def update_Location(self):
+        if self._movementType == "wave":
+            self.wave_movement()
+        else:
+            self.basic_movement()
+
+
+
 class Bullet(Entity):
     def __init__(self, location, sprite, dimentions, damage, direction,screen):
         super().__init__(location, sprite, dimentions,screen)

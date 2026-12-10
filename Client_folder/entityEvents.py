@@ -1,15 +1,15 @@
-import json
-import pygame 
-import sys
 import random
-import time
-import os
-import math
 import random
 from entitys import *
 def randomSpawn(screen):
-    movementTypes = ["basic",]
-    randomx = random.randint(100,924)
-    
-    enemy = Enemy([randomx,-100],False,[100,100],100,screen,"basic",1)
+    movementTypes = ["wave",'basic']
+    randomx = random.randint(100,668)
+    ramdomMode = random.choice(movementTypes)
+    enemy = Enemy([randomx,-100],False,[100,100],100,screen,ramdomMode,1)
     return enemy
+def desideIfSpawn(screen):
+    randomx = random.randint(0,150)
+    
+    if randomx == 10:
+        return(randomSpawn(screen))
+    return(False)

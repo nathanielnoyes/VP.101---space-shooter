@@ -3,7 +3,6 @@
 import json
 import pygame 
 import sys
-import random
 import time
 import os
 from entitys import *
@@ -38,7 +37,9 @@ screen.fill((0, 0, 0))
 
 #other variable initializers (fonts, text, images, etc)
 start = time.time()
+tick_start = time.time()
 
+entityList = []
 bulletList = []
 enemyList = []
 
@@ -58,6 +59,10 @@ while keep_playing==True:
     if event.type == pygame.QUIT: 
       keep_playing = False
   #vars in loop
+  tick_end = time.time()
+
+  
+
 
   #add your key press code here
   pressed = pygame.key.get_pressed()
@@ -87,13 +92,30 @@ while keep_playing==True:
     if (currentEntityLocation[1] <= 0-currentEntityDimentions[1]) or (currentEntityLocation[1]>=screen_height):
       bulletList.remove(entity)
       print("removed!")
+  
+  #timed checks
+  if tick_end - tick_start >= 0.05:
+    tick_start = time.time()
+    newEnemy = desideIfSpawn(screen)
+    if not newEnemy:
+      pass
+    else:
+      print("created")
+      enemyList.append(newEnemy)
+  
   #all items drawn to the screen go here
+
   player.desplay_object()
-  EnemyTest.desplay_object()
-  EnemyTest.wave_movement()
+  
   for entity in bulletList:
     entity.desplay_object()
     print(f"Shown: {entity} index: {bulletList.index(entity)} Cordinates: {entity.getLocation()} yes: {entity.__class__}")
+    entity.update_Location()
+  
+  
+  for entity in enemyList:
+    entity.desplay_object()
+    print(f"Shown: {entity} index: Cordinates: {entity.getLocation()} yes: {entity.__class__}")
     entity.update_Location()
   #This function call updates the screen
   pygame.display.update()
@@ -104,4 +126,4 @@ while keep_playing==True:
 
 #quits the pygame module 
 pygame.quit() 
-quit() 
+quit()

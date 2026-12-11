@@ -61,7 +61,6 @@ while keep_playing==True:
   #vars in loop
   tick_end = time.time()
 
-  
 
 
   #add your key press code here
@@ -72,12 +71,12 @@ while keep_playing==True:
       playerCurrLocation = player.getLocation()
       TempCordx = playerCurrLocation[0]
       TempCordy = playerCurrLocation[1]
-      print(playerCurrLocation)
+     #print(playerCurrLocation)
       bulletList.append(Bullet([TempCordx+45,TempCordy], False, [10,50], 25, 1,screen))
       #print(len(bulletList))
       start = time.time()
   if pressed[pygame.K_DOWN]:
-    print("")
+    print(rigid_test(bulletList[0],enemyList[0]))
 
   if pressed[pygame.K_LEFT]:
     player.update_Location([-5,0])
@@ -91,7 +90,7 @@ while keep_playing==True:
     currentEntityDimentions = entity.getDimentions()
     if (currentEntityLocation[1] <= 0-currentEntityDimentions[1]) or (currentEntityLocation[1]>=screen_height):
       bulletList.remove(entity)
-      print("removed!")
+      #print("removed!")
   
   #timed checks
   if tick_end - tick_start >= 0.05:
@@ -100,7 +99,7 @@ while keep_playing==True:
     if not newEnemy:
       pass
     else:
-      print("created")
+      #print("created")
       enemyList.append(newEnemy)
   
   #all items drawn to the screen go here
@@ -109,18 +108,18 @@ while keep_playing==True:
   
   for entity in bulletList:
     entity.desplay_object()
-    print(f"Shown: {entity} index: {bulletList.index(entity)} Cordinates: {entity.getLocation()} yes: {entity.__class__}")
+    #print(f"Shown: {entity} index: {bulletList.index(entity)} Cordinates: {entity.getLocation()} yes: {entity.__class__}")
     entity.update_Location()
   
   
   for entity in enemyList:
     entity.desplay_object()
-    print(f"Shown: {entity} index: Cordinates: {entity.getLocation()} yes: {entity.__class__}")
+    #print(f"Shown: {entity} index: Cordinates: {entity.getLocation()} yes: {entity.__class__}")
     entity.update_Location()
   #This function call updates the screen
   pygame.display.update()
   screen.fill(BLACK)
-
+  
   #sets the frame rate
   clock.tick(60)
 

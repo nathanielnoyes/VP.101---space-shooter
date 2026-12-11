@@ -6,6 +6,7 @@ class Entity():
         self._sprite=sprite
         self._dimentions = dimentions
         self._screen = screen
+        self._body = pygame.Rect(location[0],location[1],dimentions[0],dimentions[1])
     def setLocation(self,location):
         self._location = location
     def getLocation(self):
@@ -19,15 +20,16 @@ class Entity():
     def getDimentions(self):
         return(self._dimentions)
     def update_Location(self,movement):
-        self._location[0] += movement[0]
+        self._body.mpve += movement[0]
         self._location[1] += movement[1]
     def desplay_object(self):
         loc = self._location
         if not(self._sprite):
-            dim = self._dimentions
-            pygame.draw.rect(self._screen,(255,0,0),pygame.Rect(loc[0],loc[1],dim[0],dim[1]))
+            pygame.draw.rect(self._screen,(255,0,0),self._body)
         else:
             pygame.screen.blit(object.getSprite(),loc[0],loc[1])
+    
+
 
 class Charicter(Entity):
     def __init__(self,location,sprite,dimentions,health,screen):
